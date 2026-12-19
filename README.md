@@ -32,7 +32,7 @@ scripts that regenerate every figure and table reported in the manuscript.
 
 ## Quick start
 
-### 1. Rebuild all numerical results, figures, and LaTeX tables
+### Rebuild all numerical results, figures, and LaTeX tables
 
 ```matlab
 % from this directory
@@ -80,29 +80,6 @@ and total Direct time and Newton updates including failed attempts.
 The separate hard-event candidate screen uses 3% of the reactive range
 on SP-2736 and 2% elsewhere. It is applied only after smooth convergence.
 
-### 2. Regenerate a single figure from saved results
-
-```matlab
-setup                      % once per session: adds src/ to the path
-gen_fig_scalability        % figures/fig_scalability.pdf
-gen_fig_lambda0            % figures/fig_lambda0.pdf
-gen_fig_pv_curve           % figures/fig_pv_curve.pdf
-plot_robustness_heatmap    % figures/robustness_heatmap.pdf
-```
-
-### 3. Four-bus illustrative figure (Python)
-
-```bash
-pip install -r requirements.txt
-python src/gen_fig_four_bus_regimes.py   # writes figures/ and ../figs/
-```
-
-### 4. Quick smoke test of the smooth direct solver
-
-```matlab
-setup
-smoke_test_smooth_cpf
-```
 
 ## File map (`src/`)
 
@@ -128,13 +105,7 @@ smoke_test_smooth_cpf
 | `reproduce_su2021_bt_elm.m` | Reproduction of the Su 2021 BT-ELM data-driven baseline |
 | `validate_nash_warm_start.m` | Warm-start ablation study |
 | `run_extended_scalability.m` | Standalone scalability sweep (also part of `run_all_validation`) |
-| `smoke_test_smooth_cpf.m` | Fast self-check of the smooth direct solver |
 
-### Figures
-
-`gen_fig_*.m`, `plot_robustness_heatmap.m` (MATLAB) and
-`gen_fig_four_bus_regimes.py` (Python) produce the paper figures from the
-saved results in `data/`. `academic_style.m` holds shared plot styling.
 
 ## Reproducibility notes
 
@@ -145,10 +116,3 @@ saved results in `data/`. `academic_style.m` holds shared plot styling.
   drifts from the saved numerical results, or if the manuscript no longer
   inputs the generated tables.
 
-## Legacy code
-
-`legacy/` contains early experimental implementations (predictor–corrector
-bifurcation searches, min–max formulations, epigraph NLP helpers) that are
-**not** part of the paper reproduction pipeline. They are kept for
-historical reference only and are not required to reproduce any result in
-the manuscript.
